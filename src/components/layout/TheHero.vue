@@ -28,7 +28,7 @@ const button = useTemplateRef('button')
 
 <template>
   <section id="top" ref="root" :class="$style.root" aria-labelledby="hero-title">
-    <HeroBackdrop :step="options.indexOf(level)" />
+    <HeroBackdrop data-hero-part="backdrop" :step="options.indexOf(level)" />
     <div :class="$style.content">
       <div :class="$style.intro" data-hero-entry>
         <HeroTitle id="hero-title" ref="title" data-hero-part="title" :class="$style.title" :phrase="current?.phrase ?? ''" />

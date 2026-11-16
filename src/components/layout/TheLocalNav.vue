@@ -68,10 +68,21 @@ defineExpose({ focus: () => button.value?.focus() })
   font-weight: var(--font-weight-medium);
   color: var(--c-text-1);
   cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-out);
 }
 
 .button:hover {
   color: var(--c-brand-text);
+}
+
+.button:active {
+  transform: scale(var(--press-scale));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
 }
 
 .location {

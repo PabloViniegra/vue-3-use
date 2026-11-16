@@ -22,7 +22,7 @@ export function useHeroMotion(root: Readonly<Ref<HTMLElement | null>>) {
         clearProps: 'transform,opacity',
       })
 
-      for (const [part, range] of [['title', 0.85], ['detail', 0.6], ['action', 0.4], ['wires', 0.12]] as const) {
+      for (const [part, range] of [['title', 0.85], ['backdrop', 0.85], ['detail', 0.6], ['action', 0.4], ['wires', 0.12]] as const) {
         gsap.to(`[data-hero-part="${part}"]`, {
           opacity: 0,
           ease: 'none',

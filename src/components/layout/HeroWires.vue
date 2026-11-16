@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onWatcherCleanup, ref, useTemplateRef, watch } from 'vue'
+import { useWireBolt } from '../../composables/useWireBolt'
 
 type Point = [x: number, y: number]
 
@@ -16,8 +17,9 @@ const CORNER = 8
 const PORT = 3
 
 const svg = useTemplateRef<SVGSVGElement>('svg')
-const wires = ref<{ d: string; ends: Point[] }[]>([])
+const wires = ref<{ d: string; points: Point[]; ends: Point[] }[]>([])
 const pulses = ref(0)
+const { bolts, wireEnter, wireLeave } = useWireBolt(() => button, () => wires.value.map((wire) => wire.points))
 
 // Mientras la palabra de acento cambia (Transition out-in) no existe: se reutiliza su última posición
 let lastAccent: ReturnType<typeof boxOf> | undefined
@@ -87,7 +89,7 @@ function measure() {
       : [[p.x, targetY], [p.x - 40, targetY], [p.x - 40, buttonY], [b.x + b.w, buttonY]],
   ]
 
-  wires.value = routes.map((points) => ({ d: trace(points), ends: [points[0]!, points.at(-1)!] }))
+  wires.value = routes.map((points) => ({ d: trace(points), points, ends: [points[0]!, points.at(-1)!] }))
 }
 
 watch(
@@ -113,9 +115,14 @@ watch(
 
 <template>
   <svg ref="svg" :class="$style.root" aria-hidden="true" focusable="false">
-    <g v-for="(wire, i) in wires" :key="i" :style="{ '--wire': i }">
+    <g v-for="(wire, i) in wires" :key="i" :class="bolts[i] && $style.shorted" :style="{ '--wire': i }">
       <path :class="$style.wire" :d="wire.d" pathLength="1" />
       <path v-if="pulses" :key="pulses" :class="$style.pulse" :d="wire.d" pathLength="1" />
+      <template v-if="bolts[i]">
+        <path :class="$style.glow" :d="bolts[i]" />
+        <path :class="$style.bolt" :d="bolts[i]" />
+      </template>
+      <path :class="$style.hit" :d="wire.d" @pointerenter="wireEnter" @pointerleave="wireLeave" />
       <circle v-for="([x, y], end) in wire.ends" :key="end" :class="$style.port" :cx="x" :cy="y" :r="PORT" />
     </g>
   </svg>
@@ -178,10 +185,41 @@ watch(
   }
 
   .pulse {
-    animation: wirePulse var(--duration-base) linear;
+    animation: wirePulse var(--duration-base) var(--ease-in-out);
   }
+}
 
+.shorted .wire,
+.shorted .pulse {
+  stroke-opacity: 0;
+}
 
+.bolt,
+.glow {
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.bolt {
+  stroke: var(--c-brand-text);
+  stroke-width: var(--wire-width);
+  filter: drop-shadow(0 0 var(--space-xxs) var(--c-brand)) drop-shadow(0 0 var(--space-xs) var(--c-brand));
+}
+
+.glow {
+  stroke: var(--c-brand-soft);
+  stroke-width: var(--space-sm);
+}
+
+.hit {
+  stroke: transparent;
+  stroke-width: var(--space-md);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hit {
+    pointer-events: stroke;
+  }
 }
 
 @keyframes wireDraw {
@@ -200,5 +238,4 @@ watch(
     opacity: 1;
   }
 }
-
 </style>

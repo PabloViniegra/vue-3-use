@@ -123,9 +123,9 @@ defineExpose({
   border: 1px solid var(--c-text-2);
   border-radius: var(--radius-sm);
   transition:
-    background-color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast),
+    border-color var(--duration-fast),
+    color var(--duration-fast),
     transform var(--duration-fast) var(--ease-out);
 }
 

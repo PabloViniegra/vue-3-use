@@ -60,12 +60,19 @@ async function confirmReset() {
       <BaseButton variant="alt" size="sm" :aria-expanded="showSolution" @click="showSolution = !showSolution">
         {{ showSolution ? 'Ocultar la solución' : 'Ver la solución' }}
       </BaseButton>
-      <template v-if="showSolution">
-        <template v-for="(code, name) in challenge.solution" :key="name">
-          <p :class="$style.filename">{{ name }}</p>
-          <CodeBlock :code="code" :lang="langOf(name)" />
-        </template>
-      </template>
+      <Transition
+        :enter-from-class="$style.solutionHidden"
+        :leave-to-class="$style.solutionHidden"
+        :enter-active-class="$style.solutionActive"
+        :leave-active-class="$style.solutionActive"
+      >
+        <div v-if="showSolution">
+          <template v-for="(code, name) in challenge.solution" :key="name">
+            <p :class="$style.filename">{{ name }}</p>
+            <CodeBlock :code="code" :lang="langOf(name)" />
+          </template>
+        </div>
+      </Transition>
     </div>
   </div>
 </template>
@@ -111,7 +118,12 @@ async function confirmReset() {
   cursor: pointer;
   transition:
     background-color var(--duration-fast),
-    color var(--duration-fast);
+    color var(--duration-fast),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.file:active {
+  transform: scale(var(--press-scale));
 }
 
 .file:hover {
@@ -171,9 +183,24 @@ async function confirmReset() {
   }
 }
 
+.solutionActive {
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+}
+
+.solutionHidden {
+  opacity: 0;
+  transform: translateY(calc(var(--space-xs) * -1));
+}
+
 @media (prefers-reduced-motion: reduce) {
   .file {
     transition: none;
+  }
+
+  .solutionActive {
+    transition-property: opacity;
   }
 }
 </style>

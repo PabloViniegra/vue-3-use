@@ -45,9 +45,9 @@ const {
   text-align: center;
   cursor: pointer;
   transition:
-    background-color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast),
+    border-color var(--duration-fast),
+    color var(--duration-fast),
     transform var(--duration-fast) var(--ease-out);
 }
 

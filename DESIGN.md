@@ -330,7 +330,7 @@ ocupe lo mismo mientras carga. Bricolage lleva `--font-adjust-display: none` par
 el de Inter: su eje `opsz` cambia la altura de la x con el tamaño y un valor fijo la reescalaría.
 
 - `display` solo existe una vez: el h1 del hero. Baja a 60px por debajo de 960px y a 42px por
-  debajo de 480px. La palabra de acento lleva un cursor de editor parpadeante (desactivado con movimiento reducido).
+  debajo de 480px. La palabra de acento lleva un cursor de editor que parpadea cuatro veces (`--caret-blink`, 1,1 s; menos de 5 s por WCAG 2.2.2) y se queda fijo; con movimiento reducido no parpadea.
 - `headline-lg` = h2 de cada nivel (30px en móvil). `headline-md` = h3 de cada tema.
 - `lead` para el subtítulo del hero (18px en móvil); `body` para la prosa.
 - `label` para la navegación, la sidebar y los botones; `caption` para metadatos.
@@ -369,7 +369,8 @@ Diseño plano. La profundidad se expresa con superficies (`bg-soft`, `bg-mute`) 
 
 Solo hay dos sombras, ambas funcionales:
 
-- Panel de la sidebar en móvil: `0 12px 32px rgba(0, 0, 0, 0.2)` sobre un `scrim`.
+- Panel de la sidebar en móvil: `0 12px 32px rgba(0, 0, 0, 0.2)` sobre un `scrim`, que aparece y
+  se va con un fundido de 250 ms con `--ease-drawer`, la curva del cajón.
 - Pomo del interruptor de tema: `0 1px 2px rgba(0, 0, 0, 0.2)`.
 
 Capas (`z-index`): panel de la sidebar 32, scrim 31, nav 30, barra del índice 20 y enlace
@@ -403,7 +404,8 @@ no con clases que pasa el padre.
   `warning-text`; el mensaje de error va fuera, enlazado con `aria-describedby`.
 - **CodeBlock**: marco de editor plano con cabecera en `bg-soft`, lenguaje e icono de código,
   y botón "Copiar" siempre visible con los estados Copiado y No se pudo copiar. El estado
-  Copiado usa `brand-text` sobre `brand-soft`. Cuerpo en `code-bg` con numeración de líneas
+  Copiado usa `brand-text` sobre `brand-soft` y su check se traza en 150 ms (sin animación con
+  movimiento reducido). Cuerpo en `code-bg` con numeración de líneas
   no seleccionable y oculta a lectores de pantalla; el scroll horizontal queda dentro del código.
   Muestra el texto plano con la misma estructura mientras Shiki carga o si falla. El código
   lleva `translate="no"`. Si falla la copia, se mantiene una indicación para copiar manualmente.
@@ -417,7 +419,8 @@ no con clases que pasa el padre.
   `aria-pressed`, `CodeEditor`, y dos vistas de `preview-height` en `<iframe>` con título,
   «Tu resultado» y «Resultado esperado», en dos columnas (una por debajo de 640px). Los
   errores de compilación y de ejecución salen bajo la vista en `warning-text` sobre
-  `warning-soft`. La solución solo se muestra al pedirla. No hay corrector: se compara a ojo.
+  `warning-soft`. La solución solo se muestra al pedirla y entra con un fundido de 250 ms que
+  baja `xs` (solo opacidad con movimiento reducido). No hay corrector: se compara a ojo.
 - **CallOut** (`real` | `warning` | `info`): "En la vida real" es la variante por defecto y la
   firma de la guía: nota al margen con título mono «En la vida real» e icono de libro decorativo
   en una superficie de 32px con radio `md`. Cabecera y prosa separadas por `sm`, texto con
@@ -431,7 +434,7 @@ no con clases que pasa el padre.
 - **DocLevel**: `section` con `id` + `h2` de nivel, eyebrow mono (`// Nivel 1 de 4`) y resumen
   opcionales.
 - **LinkGrid** (`BaseLinkGrid`): rejilla de enlaces externos con descripción (el ecosistema).
-- **Nav / Sidebar / Hero**: piezas de layout únicas. La marca de la nav es un wordmark en Bricolage 800 (`title`) donde "de cero" lleva la misma palabra resaltada del hero (`brand-text` sobre `brand-soft`). El logo es SVG en línea: al pasar el ratón (solo con puntero real), enfocar o pulsar, la V interior se hunde en la exterior (`--logo-dip`, 250 ms, `--ease-out`, sin movimiento reducido), y al pulsar la marca entera se encoge (`--press-scale`, 150 ms). `--c-logo-inner` es el azul del logo, con variante oscura. La sidebar marca la sección activa con
+- **Nav / Sidebar / Hero**: piezas de layout únicas. La marca de la nav es un wordmark en Bricolage 800 (`title`) donde "de cero" lleva la misma palabra resaltada del hero (`brand-text` sobre `brand-soft`). El logo es SVG en línea: al pasar el ratón (solo con puntero real), enfocar o pulsar, la V interior se hunde en la exterior (`--logo-dip`, 250 ms, `--ease-out`, sin movimiento reducido), y al pulsar la marca entera se encoge (`--press-scale`, 150 ms), igual que el buscador, el interruptor de tema, el botón de la barra del índice, el de limpiar el filtro, las pestañas de archivo del reto y el de copiar código. `--c-logo-inner` es el azul del logo, con variante oscura. La sidebar marca la sección activa con
   `brand-text`, peso semibold y `aria-current="location"`; cada nivel lleva su número mono
   (`01`…) y el del nivel en el que estás se pone en `brand-text`. Arriba lleva un filtro de temas
   (`SidebarFilter`) que ignora tildes y mayúsculas, busca en el título y en las `keywords` de
@@ -460,10 +463,15 @@ no con clases que pasa el padre.
   `titulo.value` y `destino.value` del panel y llegan a la palabra de acento y al botón, con un
   puerto (círculo con relleno `bg`) en cada extremo. Al cargar se trazan cuando el hero ya ha
   entrado (250 ms cada uno, separados `--stagger`); al cambiar el nivel, un punto recorre cada
-  cable del panel al destino (250 ms). Con movimiento reducido solo aparecen, sin trazo ni
+  cable del panel al destino (250 ms, `--ease-in-out`). Con movimiento reducido solo aparecen, sin trazo ni
   pulso, y al hacer scroll son lo primero que se desvanece. En móvil el del título sube por el
-  margen izquierdo (y entra por la izquierda de la palabra si esta empieza la línea) y el del botón baja recto desde el panel. Es un SVG decorativo
-  (`aria-hidden`, sin eventos de puntero) cuya geometría se mide en píxeles con
+  margen izquierdo (y entra por la izquierda de la palabra si esta empieza la línea) y el del botón baja recto desde el panel.
+  Mientras el puntero (no táctil) está sobre el botón o sobre un cable, o el botón tiene foco de
+  teclado (`:focus-visible`), los dos hacen
+  cortocircuito: cada trazo recto se sustituye por un rayo dentado con brillo `brand` y halo
+  `brand-soft` que se redibuja cada 70 ms (`useWireBolt`); con movimiento reducido el rayo
+  aparece quieto. Es un SVG decorativo (`aria-hidden`; solo la zona de contacto invisible de
+  cada cable recibe el puntero) cuya geometría se mide en píxeles con
   `offsetLeft`/`offsetTop` y se recalcula con `ResizeObserver`: no son tokens de diseño.
   `HeroTitle` y `HeroLevelPicker` exponen esos elementos con `defineExpose`.
 - **Switch de tema**: `role="switch"` con `aria-checked`. La elección manual se guarda en
@@ -485,7 +493,7 @@ no con clases que pasa el padre.
 GSAP y ScrollTrigger controlan la salida del hero y las entradas de los encabezados de nivel
 y tema. Los encabezados se desplazan `sm` una sola vez durante 250 ms, sin ocultar texto ni
 controles. El hero se desvanece por partes al salir: primero los cables, después las acciones,
-el panel y el subtítulo, y por último el título. El desplazamiento sigue siendo nativo.
+el panel y el subtítulo, y por último el título y el halo de fondo. El desplazamiento sigue siendo nativo.
 `gsap.matchMedia()` desactiva estas animaciones con movimiento reducido y revierte los efectos
 al desmontar. Las interacciones locales existentes siguen usando CSS.
 
@@ -516,7 +524,7 @@ recalcula los puntos de ScrollTrigger cuando cambia la altura del contenido (dem
 
 | Capa | Dónde | Qué contiene |
 | --- | --- | --- |
-| Tokens | `src/styles/tokens.css` | Custom properties de este archivo (`--c-*`, `--font-*`, `--line-height-*`, `--space-*`, `--radius-*`, medidas de componente, `--shadow-*`, `--duration-*` y `--z-*`) en `:root`; los colores con `light-dark()` y `color-scheme` según `<meta name="color-scheme">`. |
+| Tokens | `src/styles/tokens.css` | Custom properties de este archivo (`--c-*`, `--font-*`, `--line-height-*`, `--space-*`, `--radius-*`, medidas de componente, `--shadow-*`, `--duration-*`, `--ease-*` (`out`, `drawer`, `in-out`), `--caret-blink` y `--z-*`) en `:root`; los colores con `light-dark()` y `color-scheme` según `<meta name="color-scheme">`. |
 | Base | `src/styles/base.css` | Reset mínimo, `body`, `a`, `:focus-visible`, `code` inline, `.visually-hidden`, los colores de `.shiki` y la transición de tema del documento. |
 | Componente | `<style module>` en cada `.vue` | Todo lo demás. |
 

@@ -67,7 +67,14 @@ defineExpose({ focusFilter, focusPanel: () => nextTick(() => root.value?.focus()
 </script>
 
 <template>
-  <div v-if="open" :class="$style.scrim" @click="emit('close', true)" />
+  <Transition
+    :enter-from-class="$style.scrimHidden"
+    :leave-to-class="$style.scrimHidden"
+    :enter-active-class="$style.scrimActive"
+    :leave-active-class="$style.scrimActive"
+  >
+    <div v-if="open" :class="$style.scrim" @click="emit('close', true)" />
+  </Transition>
   <!-- <nav> no admite role="dialog": como cajón en móvil es un diálogo modal, si no, navegación -->
   <div
     id="sidebar"
@@ -172,6 +179,15 @@ defineExpose({ focusFilter, focusPanel: () => nextTick(() => root.value?.focus()
     overflow: hidden;
     overscroll-behavior: contain;
     background: var(--c-scrim);
+  }
+
+  /* Con movimiento reducido se conserva: solo es opacidad */
+  .scrimActive {
+    transition: opacity var(--duration-base) var(--ease-drawer);
+  }
+
+  .scrimHidden {
+    opacity: 0;
   }
 }
 

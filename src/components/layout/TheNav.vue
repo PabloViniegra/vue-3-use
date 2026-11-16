@@ -89,7 +89,7 @@ const emit = defineEmits<{ toggleTheme: [event: MouseEvent]; search: [] }>()
 }
 
 /* La V interior se hunde en la exterior: un valor que se asienta */
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .brand:hover .inner {
     transform: translateY(var(--logo-dip));
   }
@@ -151,7 +151,12 @@ const emit = defineEmits<{ toggleTheme: [event: MouseEvent]; search: [] }>()
   white-space: nowrap;
   color: var(--c-text-2);
   cursor: pointer;
-  transition: border-color var(--duration-fast);
+  transition: border-color var(--duration-fast), transform var(--duration-fast) var(--ease-out);
+}
+
+.search:active,
+.switch:active {
+  transform: scale(var(--press-scale));
 }
 
 .search:hover {
@@ -178,6 +183,7 @@ const emit = defineEmits<{ toggleTheme: [event: MouseEvent]; search: [] }>()
   border: 1px solid var(--c-control-border);
   background: var(--c-bg-mute);
   cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-out);
 }
 
 .switch::after {
@@ -236,6 +242,7 @@ const emit = defineEmits<{ toggleTheme: [event: MouseEvent]; search: [] }>()
   .inner,
   .knob,
   .search,
+  .switch,
   .links a {
     transition: none;
   }

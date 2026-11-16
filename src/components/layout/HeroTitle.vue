@@ -61,7 +61,7 @@ defineExpose({ accent: useTemplateRef<HTMLElement>('accent') })
 
 @media (prefers-reduced-motion: no-preference) {
   .accent::after {
-    animation: caret 1.1s steps(1) infinite;
+    animation: caret var(--caret-blink) steps(1) 4;
   }
 
   .wordActive {

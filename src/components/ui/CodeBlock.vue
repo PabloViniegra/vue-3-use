@@ -62,7 +62,7 @@ const languageLabel = computed(() => ({ vue: 'Vue', js: 'JavaScript', javascript
       </span>
       <button type="button" :class="[$style.copy, { [$style.copied]: status === 'copied' }]" @click="copy">
         <svg :class="$style.icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path v-if="status === 'copied'" d="m5 12 4 4L19 6" />
+          <path v-if="status === 'copied'" :class="$style.check" d="m5 12 4 4L19 6" pathLength="1" />
           <template v-else><rect x="8" y="8" width="12" height="13" rx="2" /><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" /></template>
         </svg>
         {{ labels[status] }}<span class="visually-hidden"> código {{ languageLabel }}</span>
@@ -198,7 +198,12 @@ const languageLabel = computed(() => ({ vue: 'Vue', js: 'JavaScript', javascript
   cursor: pointer;
   transition:
     background-color var(--duration-fast),
-    color var(--duration-fast);
+    color var(--duration-fast),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.copy:active {
+  transform: scale(var(--press-scale));
 }
 
 .copy:hover {
@@ -215,6 +220,19 @@ const languageLabel = computed(() => ({ vue: 'Vue', js: 'JavaScript', javascript
   .root {
     border-inline: 0;
     border-radius: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .check {
+    stroke-dasharray: 1;
+    animation: checkDraw var(--duration-fast) var(--ease-out);
+  }
+}
+
+@keyframes checkDraw {
+  from {
+    stroke-dashoffset: 1;
   }
 }
 

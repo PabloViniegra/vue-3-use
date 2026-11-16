@@ -114,12 +114,23 @@ defineExpose({ focus: () => input.value?.focus() })
   color: var(--c-text-2);
   background: transparent;
   cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-out);
 }
 
 .clear:hover,
 .clear:active {
   color: var(--c-text-1);
   background: var(--c-bg-mute);
+}
+
+.clear:active {
+  transform: scale(var(--press-scale));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clear {
+    transition: none;
+  }
 }
 
 .clear svg {

@@ -21,20 +21,8 @@ defineProps<{ step: number }>()
   position: absolute;
   inset: 0;
   background: radial-gradient(ellipse 45% 55% at 72% 50%, var(--c-brand-soft), transparent);
-  /* "scale" se compone con el transform de la animación de scroll */
   scale: calc(1 + var(--step) * 0.2);
   transition: scale var(--duration-base) var(--ease-out);
-}
-
-/* Se anima con la timeline --hero que define TheHero */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .glow {
-      animation: glowGrow linear both;
-      animation-timeline: --hero;
-      animation-range: exit 0% exit 100%;
-    }
-  }
 }
 
 @media (max-width: 960px) {
@@ -46,13 +34,6 @@ defineProps<{ step: number }>()
 @media (prefers-reduced-motion: reduce) {
   .glow {
     transition: none;
-  }
-}
-
-@keyframes glowGrow {
-  to {
-    opacity: 0.4;
-    transform: translateY(var(--space-4xl)) scale(1.8);
   }
 }
 </style>
