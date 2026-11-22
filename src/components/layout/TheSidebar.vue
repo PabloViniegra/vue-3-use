@@ -117,6 +117,8 @@ defineExpose({ focusFilter, focusPanel: () => nextTick(() => root.value?.focus()
   height: calc(100vh - var(--nav-height));
   overflow-y: auto;
   overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-control-border) var(--c-bg-soft);
   padding: var(--space-xl) var(--space-lg) var(--space-4xl) var(--space-xl);
   background: var(--c-bg-soft);
   border-right: 1px solid var(--c-divider);

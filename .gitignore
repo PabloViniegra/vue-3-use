@@ -42,3 +42,6 @@ opencode.json
 .playwright-mcp/
 graphify-out/
 skills-lock.json
+
+# Revisiones locales
+.quick-full-review/

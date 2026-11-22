@@ -37,7 +37,7 @@ const parts = (text: string) => text.split('`').map((value, index) => ({ value, 
         <template v-else>{{ part.value }}</template>
       </template>
     </p>
-    <p>Qué debe hacer</p>
+    <p :class="$style.label">Qué debe hacer</p>
     <ul>
       <li v-for="requirement in challenge.requirements" :key="requirement">
         <template v-for="(part, i) in parts(requirement)" :key="i">
@@ -68,6 +68,12 @@ const parts = (text: string) => text.split('`').map((value, index) => ({ value, 
 </template>
 
 <style module>
+.label {
+  margin-bottom: var(--space-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--c-text-1);
+}
+
 .status {
   max-width: var(--measure);
   min-height: calc(var(--font-size-body-sm) * var(--line-height-body-sm));
