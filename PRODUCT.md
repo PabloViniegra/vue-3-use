@@ -14,16 +14,11 @@ web
 
 ## Product Purpose
 
-Guía de Vue 3 en una sola página, en castellano, de nivel básico a avanzado. Tiene éxito si:
-
-1. El lector entiende cada concepto y es capaz de explicarlo con sus palabras.
-2. Sirve como referencia: un concepto se encuentra y se recuerda en segundos.
+Una guía de Vue 3 en castellano, de nivel básico a avanzado, que también sirve de chuleta. El lector debe poder encontrar un tema enseguida, repasarlo y explicarlo con sus palabras.
 
 ## Positioning
 
-Todo Vue 3 en una página, contado en castellano informal, con una estructura fija por tema
-(explicación → código → demo que funciona → analogía "En la vida real"). Es un recurso propio
-y para un equipo concreto, no un sustituto de la documentación oficial.
+La guía reúne los temas en una página y los cuenta en castellano informal. Cada tema empieza con una explicación y código, incluye una demo cuando aporta algo y cierra con una analogía en «En la vida real». El autor y su equipo pueden usarla junto con la documentación oficial.
 
 ## Operating Context
 
@@ -56,10 +51,10 @@ y para un equipo concreto, no un sustituto de la documentación oficial.
 
 ## Product Principles
 
-1. Exactitud antes que gracia: el tono es ligero, el contenido no.
-2. Entender, no memorizar: cada concepto con demo y analogía para poder explicarlo.
-3. Encontrable en segundos: estructura predecible y navegación directa a cada tema.
-4. Una página, un idioma, sin dependencias superfluas.
+1. Si un chiste oscurece una explicación, prima la exactitud técnica.
+2. Usa demos y analogías para que el lector pueda explicar el concepto con sus palabras.
+3. Mantén una estructura fija y un enlace directo a cada tema.
+4. Mantén toda la guía en una página y en un idioma. Añade solo las dependencias que hagan falta.
 
 ## Accessibility & Inclusion
 

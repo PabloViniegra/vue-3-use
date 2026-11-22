@@ -21,13 +21,11 @@ import NextTickDemo from '../demos/NextTickDemo.vue'
     <template #note>
       <CallOut>
         <p>
-          Una newsletter. Leer una propiedad dentro de un <code>computed</code> o una plantilla
-          es suscribirte. Cuando cambia, solo reciben el correo los suscriptores, no toda la
-          app. Por eso Vue sabe exactamente qué componentes repintar sin que tú se lo digas.
+          Es como apuntarse a una newsletter. Un <code>computed</code> se suscribe al leer la
+          propiedad. Si el valor cambia, Vue avisa a quienes se han suscrito.
         </p>
       </CallOut>
     </template>
-    <p>Saber esto explica las trampas típicas:</p>
     <CodeBlock :code="s.deepReactivity" lang="js" />
     <ul>
       <li>
@@ -61,8 +59,8 @@ import NextTickDemo from '../demos/NextTickDemo.vue'
     <p>
       Cuando cambias un dato, Vue no repinta al instante. Apunta que el componente tiene
       cambios pendientes y lo repinta <strong>una sola vez</strong> en el siguiente tick, aunque
-      hayas tocado cinco datos en la misma función. Por eso es rápido. La contrapartida: justo
-      después de cambiar un dato, el DOM todavía enseña el valor de antes.
+      hayas tocado cinco datos en la misma función. Si lees el DOM justo después de cambiar
+      un dato, todavía verás el valor anterior.
     </p>
     <CodeBlock :code="s.nextTickSnippet" />
     <p>
@@ -107,14 +105,12 @@ import NextTickDemo from '../demos/NextTickDemo.vue'
 
   <DocTopic id="utilidades-reactividad" title="Utilidades de reactividad">
     <p>
-      Con <code>ref</code>, <code>computed</code> y <code>watch</code> cubres casi todo. Para
-      el resto, Vue trae herramientas más finas. Las usarás poco; échales un vistazo para saber
-      que están. Las tienes comentadas en el código:
+      Además de <code>ref</code>, <code>computed</code> y <code>watch</code>, Vue tiene
+      utilidades para leer el objeto original de un proxy o agrupar efectos y detenerlos juntos.
     </p>
     <CodeBlock :code="s.reactivityTools" lang="js" />
     <p>
-      La más curiosa es <code>customRef</code>: un ref cuyo comportamiento al leer y escribir
-      decides tú. Con <code>track()</code> avisas de que alguien lo ha leído y con
+      Con <code>customRef</code> defines qué hace un ref cuando lo lees o lo cambias. Con <code>track()</code> avisas de que alguien lo ha leído y con
       <code>trigger()</code> de que ha cambiado. Es la forma más corta de hacer un ref con
       retraso (<em>debounce</em>):
     </p>

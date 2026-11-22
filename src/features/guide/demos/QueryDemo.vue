@@ -116,7 +116,7 @@ onUnmounted(() => timers.forEach((t) => clearTimeout(t)))
       <p :class="$style.name">{{ dato.nombre }}</p>
       <p v-if="fetching">Ves la caché mientras se actualiza por detrás. <code>isFetching</code></p>
       <div v-else-if="error">
-        <p role="alert">El refresco ha fallado ({{ error }}); sigues viendo el último dato bueno.</p>
+        <p role="alert">No se ha podido actualizar ({{ error }}). Sigues viendo el último dato guardado.</p>
         <BaseButton size="sm" variant="alt" @click="reintentar">Reintentar</BaseButton>
       </div>
       <p v-else-if="desdeCache">Sacado de la caché al instante, sin petición.</p>

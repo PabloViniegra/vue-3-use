@@ -513,7 +513,7 @@ export const challenges: Record<LevelId, Challenge> = {
     id: 'reto-basico',
     title: 'Reto: lista de tareas',
     intro:
-      'Ya sabes pintar datos, hacerlos reactivos y escuchar eventos. Ahora júntalo todo en un solo componente.',
+      'Crea una lista de tareas en un componente. Podrás añadir tareas y marcarlas como hechas.',
     requirements: [
       'Escribir en el campo y pulsar «Añadir» (o Enter) añade la tarea al final y vacía el campo.',
       'Un texto vacío o solo con espacios no añade nada.',
@@ -528,7 +528,7 @@ export const challenges: Record<LevelId, Challenge> = {
     id: 'reto-intermedio',
     title: 'Reto: valoración con estrellas',
     intro:
-      'Toca repartir el trabajo entre dos componentes: un hijo que pinta las estrellas y un padre que manda sobre la nota.',
+      'Crea un componente que dibuje las estrellas y avise al padre cuando alguien cambie la nota. El padre guarda la valoración.',
     requirements: [
       '`Estrellas.vue` recibe `nota` y `maximo` por props y no cambia la nota por su cuenta: avisa al padre con el evento `valorar`.',
       'Se ven 5 estrellas: rellenas (★) hasta la nota y vacías (☆) después.',
@@ -543,7 +543,7 @@ export const challenges: Record<LevelId, Challenge> = {
     id: 'reto-avanzado',
     title: 'Reto: campo de etiquetas',
     intro:
-      'Un componente de formulario de los que acaban en una librería interna: con `v-model` propio, tipos y animación. `App.vue` ya está hecho; lo tuyo es `CampoEtiquetas.vue`.',
+      'Completa `CampoEtiquetas.vue` con un `v-model` tipado y anima la entrada y la salida de las etiquetas. Puedes probarlo desde `App.vue`, que ya está hecho.',
     requirements: [
       '`CampoEtiquetas.vue` implementa su `v-model` con `defineModel`, sin declarar props ni emits a mano.',
       'Escribir una etiqueta y pulsar Enter la añade en minúsculas y vacía el campo. Las vacías y las repetidas no se añaden.',
@@ -559,7 +559,7 @@ export const challenges: Record<LevelId, Challenge> = {
     id: 'reto-ecosistema',
     title: 'Reto: favoritos con Pinia',
     intro:
-      'Dos componentes que no se pasan nada entre ellos y aun así van sincronizados, porque leen el mismo store. Pinia ya está instalado en la app del playground con `app.use(createPinia())`.',
+      'Haz que la lista de recetas y el resumen de favoritas lean el mismo store. El playground ya registra Pinia con `app.use(createPinia())`.',
     requirements: [
       'El estado vive en el store de `favoritos.js`, no en `App.vue`.',
       'El botón de cada receta alterna entre «♡ Guardar» y «♥ Guardada».',

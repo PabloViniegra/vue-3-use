@@ -299,7 +299,7 @@ test('Query conserva el último dato bueno y permite reintentar errores', async 
 
   await fail.check()
   await topic.getByRole('button', { name: 'Invalidar caché' }).click()
-  await expect(topic.getByRole('alert')).toContainText('último dato bueno')
+  await expect(topic.getByRole('alert')).toContainText('último dato guardado')
   await expect(topic.getByText('Lucía Martín', { exact: true })).toBeVisible()
 
   await fail.uncheck()

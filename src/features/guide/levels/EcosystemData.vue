@@ -11,11 +11,9 @@ import StoreDemo from '../demos/StoreDemo.vue'
 <template>
   <DocTopic id="pinia" title="Pinia">
     <p>
-      Cuando dos componentes que no tienen nada que ver necesitan el mismo dato (el carrito
-      en la cabecera y en el catálogo, el usuario logueado en media app), pasarlo por props
-      de padre a hijo a nieto se vuelve un infierno. Pinia te da un
-      <strong>store</strong>: un sitio central donde vive ese estado y al que cualquier
-      componente puede acceder directamente.
+      La cabecera y el catálogo necesitan consultar el mismo carrito. Si lo guardas en un
+      <strong>store</strong> de Pinia, ambos pueden acceder a él sin pasar props por todos
+      los componentes que hay entre medias. Lo mismo vale para el usuario que ha iniciado sesión.
     </p>
     <p>
       Un store se escribe igual que un composable: <code>ref</code> para el estado,
@@ -33,9 +31,8 @@ import StoreDemo from '../demos/StoreDemo.vue'
       <StoreDemo />
     </DemoBox>
     <p>
-      La demo no usa Pinia, sino un <code>ref</code> declarado fuera del componente, que es la
-      misma idea en pequeño. Pinia te añade DevTools, soporte para SSR, plugins y un sitio
-      claro donde va cada cosa.
+      En la demo, los dos componentes comparten un <code>ref</code> declarado fuera de ellos.
+      Con un store de Pinia también puedes usar DevTools, SSR y plugins.
     </p>
     <CallOut type="info">
       <p>
@@ -57,9 +54,9 @@ import StoreDemo from '../demos/StoreDemo.vue'
 
   <DocTopic id="tanstack-query" title="TanStack Query">
     <p>
-      Pedir datos a una API parece fácil hasta que te pones: estado de carga, errores,
-      reintentos, no repetir la petición si ya la tienes, refrescar cuando el dato se queda
-      viejo… TanStack Query (antes Vue Query) hace todo eso por ti.
+      TanStack Query (antes Vue Query) guarda las respuestas de la API en caché y vuelve a
+      pedir los datos cuando se quedan antiguos. También registra los errores y el estado de
+      carga, y puede reintentar las peticiones que fallen.
     </p>
     <p>
       Le das dos cosas: una <strong>clave</strong> que identifica el dato y una
@@ -67,7 +64,7 @@ import StoreDemo from '../demos/StoreDemo.vue'
       reactivo.
     </p>
     <CodeBlock :code="s.queryBasic" />
-    <p>La clave es lo importante. Con ella, TanStack Query:</p>
+    <p>TanStack Query usa esa clave para identificar cada petición.</p>
     <ul>
       <li>
         <strong>Guarda en caché</strong> cada respuesta. Si vuelves al usuario 1, lo ves al
@@ -106,9 +103,8 @@ import StoreDemo from '../demos/StoreDemo.vue'
     </p>
     <CallOut type="info">
       <p>
-        Pinia y TanStack Query no compiten. Pinia guarda el estado <em>de tu app</em>
-        (carrito, preferencias, filtros) y TanStack Query, una copia del estado <em>del
-        servidor</em>, que no es tuyo y puede cambiar sin que te enteres.
+        Guarda el carrito, las preferencias y los filtros de tu app en Pinia. TanStack Query
+        guarda una copia de los datos del servidor, que pueden cambiar entre peticiones.
       </p>
     </CallOut>
     <template #note>
@@ -135,8 +131,8 @@ import StoreDemo from '../demos/StoreDemo.vue'
     <CodeBlock :code="s.testingInstall" lang="bash" />
     <CodeBlock :code="s.testingConfig" lang="js" />
     <p>
-      El contrato de un componente son sus props de entrada y, de salida, el DOM y los eventos
-      que emite. Eso es lo que se prueba, no sus variables internas:
+      En el test, pasa las props que necesita el componente y comprueba el DOM y los eventos
+      que emite. Así puedes cambiar sus variables internas sin tener que reescribir el test.
     </p>
     <CodeBlock :code="s.testingSnippet" lang="js" />
     <ul>

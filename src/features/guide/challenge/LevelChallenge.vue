@@ -37,7 +37,7 @@ const parts = (text: string) => text.split('`').map((value, index) => ({ value, 
         <template v-else>{{ part.value }}</template>
       </template>
     </p>
-    <p>Lo que tiene que hacer cuando acabes:</p>
+    <p>Qué debe hacer</p>
     <ul>
       <li v-for="requirement in challenge.requirements" :key="requirement">
         <template v-for="(part, i) in parts(requirement)" :key="i">
@@ -47,9 +47,8 @@ const parts = (text: string) => text.split('`').map((value, index) => ({ value, 
       </li>
     </ul>
     <p>
-      No hay corrector: lo has clavado cuando «Tu resultado» se comporta igual que «Resultado
-      esperado», que es la solución funcionando. Lo que escribas se guarda en este navegador, y
-      si te atascas tienes el código de la solución debajo del editor.
+      Comprueba que «Tu resultado» se comporta igual que «Resultado esperado». El navegador
+      guarda tu borrador y puedes consultar el código de la solución debajo del editor.
     </p>
     <div ref="slot">
       <component :is="playground" v-if="playground" :challenge="challenge" />

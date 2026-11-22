@@ -79,9 +79,8 @@ import VisibilityDemo from '../demos/VisibilityDemo.vue'
 
   <DocTopic id="condicionales-listas" title="v-if, v-show y v-for">
     <p>
-      Para mostrar u ocultar tienes dos herramientas que parecen iguales y no lo son.
-      <code>v-if</code> crea o destruye el elemento. <code>v-show</code> lo deja en el DOM y
-      cambia su <code>display</code>.
+      <code>v-if</code> crea o destruye el elemento según la condición.
+      <code>v-show</code> lo mantiene en el DOM y cambia su <code>display</code>.
     </p>
     <CodeBlock :code="s.conditionals" />
     <DemoBox label="v-if contra v-show">
@@ -98,9 +97,8 @@ import VisibilityDemo from '../demos/VisibilityDemo.vue'
       </CallOut>
     </template>
     <p>
-      <code>v-for</code> repite un elemento por cada item. El <code>:key</code> no es
-      decoración: le dice a Vue qué elemento es cuál cuando la lista cambia de orden o se
-      borra algo. Usa un id estable, nunca el índice si la lista puede reordenarse.
+      <code>v-for</code> repite un elemento por cada item. Con <code>:key</code>, Vue reconoce cada elemento
+      aunque cambie de posición o se borre otro. Usa un id estable, nunca el índice si la lista puede reordenarse.
     </p>
     <CallOut type="warning">
       <p>
@@ -113,10 +111,9 @@ import VisibilityDemo from '../demos/VisibilityDemo.vue'
 
   <DocTopic id="clases-estilos" title="Clases y estilos dinámicos">
     <p>
-      Cambiar el aspecto de algo según el estado es de lo más normal: un botón activo, un campo
-      con error, una barra de progreso. Sin tocar el DOM a mano ni concatenar cadenas, enlazas
-      <code>class</code> y <code>style</code> con <code>:class</code> y <code>:style</code> y
-      Vue los mantiene al día.
+      Usa <code>:class</code> para poner una clase a un campo cuando tiene un error. Con
+      <code>:style</code> puedes ajustar el ancho de una barra de progreso. Vue actualiza
+      ambos atributos cuando cambia el dato del que dependen.
     </p>
     <CodeBlock :code="s.classStyle" />
     <ul>

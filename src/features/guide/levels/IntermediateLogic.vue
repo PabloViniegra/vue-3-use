@@ -34,9 +34,6 @@ import UseIdDemo from '../demos/UseIdDemo.vue'
       automáticamente todo lo reactivo que lea dentro.
     </p>
     <CodeBlock :code="s.watchEffectSnippet" lang="js" />
-    <p>
-      Las opciones cambian cuándo y cómo se ejecuta el callback. Las más útiles, comentadas:
-    </p>
     <CodeBlock :code="s.watchOptions" lang="js" />
     <p>
       Puedes vigilar varias fuentes a la vez, elegir si el callback corre antes o después de
@@ -60,8 +57,8 @@ import UseIdDemo from '../demos/UseIdDemo.vue'
 
   <DocTopic id="ciclo-de-vida" title="Ciclo de vida">
     <p>
-      Un componente nace, se monta en el DOM, se actualiza unas cuantas veces y un día
-      desaparece. Vue te deja engancharte a cada momento.
+      Vue tiene hooks para ejecutar código cuando un componente se monta en el DOM, se
+      actualiza o se desmonta.
     </p>
     <CodeBlock :code="s.lifecycle" lang="js" />
     <template #note>
@@ -97,7 +94,7 @@ import UseIdDemo from '../demos/UseIdDemo.vue'
       El valor es <code>null</code> hasta que el componente se monta, de ahí el
       <code>?.</code>. Si pones <code>ref</code> en un componente hijo, obtienes su instancia,
       pero con <code>&lt;script setup&gt;</code> solo verás lo que el hijo exponga con
-      <code>defineExpose()</code>. Componentes cerrados por defecto, como debe ser.
+      <code>defineExpose()</code>.
     </p>
     <template #note>
       <CallOut>

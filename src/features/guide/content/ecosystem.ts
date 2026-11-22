@@ -23,12 +23,12 @@ export const ecosystem: EcosystemItem[] = [
   {
     name: 'Vite',
     href: 'https://vite.dev',
-    text: 'Servidor de desarrollo y build. Lo que mueve esta página.',
+    text: 'Servidor de desarrollo y herramienta de build de esta guía.',
   },
   {
     name: 'Vitest',
     href: 'https://vitest.dev',
-    text: 'El ejecutor de tests de Vite: rápido y con la misma configuración.',
+    text: 'Ejecutor de tests que puede compartir la configuración de Vite.',
   },
   {
     name: 'Vue Test Utils',
@@ -38,7 +38,7 @@ export const ecosystem: EcosystemItem[] = [
   {
     name: 'Nuxt',
     href: 'https://nuxt.com',
-    text: 'Framework sobre Vue con renderizado en servidor, rutas por archivos y más.',
+    text: 'Framework sobre Vue con renderizado en servidor y rutas por archivos.',
   },
   {
     name: 'Vue DevTools',

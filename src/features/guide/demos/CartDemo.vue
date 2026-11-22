@@ -44,7 +44,7 @@ const unidades = computed(() => productos.reduce((suma, p) => suma + p.cantidad,
     </li>
   </ul>
   <p :class="$style.total" aria-live="polite">
-    <template v-if="unidades === 0">Nada en la cuenta. Así no se desayuna.</template>
+    <template v-if="unidades === 0">La cuenta está vacía.</template>
     <template v-else>Total: <strong>{{ euros.format(total / 100) }}</strong></template>
   </p>
 </template>

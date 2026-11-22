@@ -12,15 +12,14 @@ import RouterDemo from '../demos/RouterDemo.vue'
 <template>
   <DocTopic id="mapa-ecosistema" title="Qué hay alrededor de Vue">
     <p>
-      Vue se ocupa de la vista y poco más, y es a propósito. Lo demás (rutas, estado
-      compartido, peticiones a la API) lo ponen librerías oficiales o de la comunidad tan
-      asentadas que son el estándar de facto.
+      Vue se ocupa de la vista. Puedes añadir Vue Router para navegar entre pantallas, Pinia
+      para compartir estado y TanStack Query para gestionar las peticiones a una API.
     </p>
     <BaseLinkGrid :items="ecosystem" />
     <p>
-      Las tres que vas a ver aquí se instalan igual y se enchufan igual: como plugins, con
-      <code>app.use()</code>, una sola vez al arrancar (cómo se escribe uno propio lo tienes en
-      <a href="#plugins-errores">Plugins y gestión de errores</a>).
+      Registra Vue Router, Pinia y TanStack Query como plugins con <code>app.use()</code> al
+      arrancar la app. En <a href="#plugins-errores">Plugins y gestión de errores</a> tienes
+      un ejemplo de cómo escribir uno propio.
     </p>
     <CodeBlock :code="s.ecosystemInstall" lang="bash" />
     <CodeBlock :code="s.ecosystemMain" lang="js" />
@@ -66,7 +65,7 @@ import RouterDemo from '../demos/RouterDemo.vue'
     </p>
     <CodeBlock :code="s.routerParams" />
     <p>
-      Hay una trampa clásica. Al ir de <code>/productos/7</code> a <code>/productos/42</code>
+      Al ir de <code>/productos/7</code> a <code>/productos/42</code>
       Vue reutiliza el mismo componente en lugar de destruirlo y crearlo otra vez, así que
       <code>onMounted</code> no vuelve a ejecutarse. Si cargas datos ahí, la página se queda con
       el producto viejo. El <code>computed</code> de arriba ya reacciona; para pedir los datos,
@@ -101,9 +100,8 @@ import RouterDemo from '../demos/RouterDemo.vue'
     </DemoBox>
     <CallOut type="warning">
       <p>
-        Un guard en el navegador es comodidad, no seguridad: cualquiera puede saltárselo
-        desde las DevTools. Lo que de verdad protege los datos es que la API compruebe la
-        sesión.
+        Un guard puede redirigir al login, pero cualquiera puede saltárselo desde las DevTools.
+        La API tiene que comprobar la sesión antes de devolver datos privados.
       </p>
     </CallOut>
     <template #note>

@@ -11,17 +11,16 @@ import KeyIndexDemo from '../demos/KeyIndexDemo.vue'
 <template>
   <DocTopic id="accesibilidad" title="Accesibilidad">
     <p>
-      Vue no hace que tu app sea accesible ni lo contrario: pinta el HTML que le pidas. Como
-      trabajas con componentes, un botón bien hecho se reutiliza en toda la app, y uno mal
-      hecho, también. Lo primero es usar la etiqueta adecuada:
+      Vue renderiza el HTML de tus componentes. Si haces un botón con la etiqueta adecuada,
+      podrás reutilizarlo en toda la app y seguirá funcionando con el teclado.
     </p>
     <CodeBlock :code="s.a11yBasics" />
     <DemoBox label="div contra button">
       <FakeButtonDemo />
     </DemoBox>
     <p>
-      En una SPA la página cambia sin recargarse, así que el navegador no hace por ti lo que
-      haría al cargar una página nueva. Eso te toca a ti:
+      En una SPA, al cambiar de pantalla te toca decidir dónde va el foco y qué cambios
+      hay que anunciar al lector de pantalla.
     </p>
     <ul>
       <li>
@@ -79,13 +78,12 @@ import KeyIndexDemo from '../demos/KeyIndexDemo.vue'
 
   <DocTopic id="errores-comunes" title="Errores típicos">
     <p>
-      Hay fallos que se repiten de un proyecto de Vue a otro. Estos todavía no han salido en
-      la guía:
+      Estos ejemplos recogen fallos habituales en proyectos de Vue.
     </p>
     <CodeBlock :code="s.commonMistakes" lang="js" />
     <p>
-      Y estos son los que ya han salido, empezando por el síntoma con el que suelen
-      aparecer:
+      Si reconoces alguno de estos síntomas, puedes volver al tema donde se explica cómo
+      corregirlo.
     </p>
     <ul>
       <li>

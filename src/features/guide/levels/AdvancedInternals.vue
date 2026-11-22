@@ -12,10 +12,9 @@ import TransitionDemo from '../demos/TransitionDemo.vue'
 <template>
   <DocTopic id="define-model" title="defineModel">
     <p>
-      Hacer que tu propio componente funcione con <code>v-model</code> antes era un pequeño
-      ritual: recibir una prop <code>modelValue</code> y emitir
-      <code>update:modelValue</code>. Desde Vue 3.4, <code>defineModel()</code> te da un
-      <code>ref</code> que ya hace las dos cosas.
+      Desde Vue 3.4, <code>defineModel()</code> te da un <code>ref</code> para usar
+      <code>v-model</code> en tu componente. Al leerlo accedes al valor de la prop
+      <code>modelValue</code> y al escribirlo emites <code>update:modelValue</code>.
     </p>
     <CodeBlock :code="s.defineModelSnippet" />
     <p>
@@ -42,7 +41,11 @@ import TransitionDemo from '../demos/TransitionDemo.vue'
   </DocTopic>
 
   <DocTopic id="built-ins" title="Transition, Teleport y KeepAlive">
-    <p>Tres componentes que vienen de serie y resuelven problemas muy concretos.</p>
+    <p>
+      Usa <code>Transition</code> para animar entradas y salidas, <code>Teleport</code> para
+      mover contenido en el DOM y <code>KeepAlive</code> para conservar el estado de un
+      componente al cambiar de vista.
+    </p>
     <CodeBlock :code="s.builtIns" />
     <p>
       Con <code>&lt;component :is&gt;</code> pintas el componente que le indiques, y por eso
@@ -62,8 +65,9 @@ import TransitionDemo from '../demos/TransitionDemo.vue'
       </li>
       <li>
         <strong><code>&lt;Teleport&gt;</code></strong> pinta su contenido en otro punto del
-        DOM. Perfecto para avisos y tooltips que se quedan cortados por un
-        <code>overflow: hidden</code> o por el contexto de apilamiento de un ancestro
+        DOM. Así puedes evitar que un contenedor recorte un aviso con
+        <code>overflow: hidden</code> o que un tooltip quede detrás de otros elementos por
+        el contexto de apilamiento de un ancestro
         (<code>transform</code>, <code>z-index</code>…). Con <code>disabled</code> lo apagas, y
         desde Vue 3.5 <code>defer</code> espera a que el destino exista si se pinta en ese
         mismo ciclo. Para un modal, un <code>&lt;dialog&gt;</code> abierto con
@@ -122,9 +126,9 @@ import TransitionDemo from '../demos/TransitionDemo.vue'
     </p>
     <CodeBlock :code="s.suspense" />
     <p>
-      Un detalle: un componente asíncrono dentro de un <code>&lt;Suspense&gt;</code> le cede el
-      control de la carga. Su propio <code>loadingComponent</code> se ignora y manda el
-      <code>fallback</code>, salvo que le pongas <code>suspensible: false</code>.
+      Dentro de <code>&lt;Suspense&gt;</code> se muestra el <code>fallback</code> en vez del
+      <code>loadingComponent</code> del componente asíncrono. Para que el componente gestione
+      su propia carga, ponle <code>suspensible: false</code>.
     </p>
     <CallOut type="warning">
       <p>

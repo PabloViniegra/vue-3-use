@@ -11,8 +11,8 @@ import ErrorsDemo from '../demos/ErrorsDemo.vue'
 <template>
   <DocTopic id="directivas" title="Directivas propias">
     <p>
-      Igual que <code>v-if</code> o <code>v-model</code>, puedes crear las tuyas. Son objetos
-      con hooks parecidos a los del ciclo de vida (<code>mounted</code>,
+      Puedes crear tus propias directivas. Son objetos con hooks parecidos a los del ciclo
+      de vida (<code>mounted</code>,
       <code>updated</code>, <code>unmounted</code>) que reciben el elemento del DOM.
     </p>
     <CodeBlock :code="s.directive" />
@@ -51,11 +51,10 @@ import ErrorsDemo from '../demos/ErrorsDemo.vue'
       sale lo que aparece en <code>this</code>.
     </p>
     <p>
-      Los errores tienen su propio recorrido. Cuando algo lanza un error dentro de Vue (en el render, en
-      un watcher, en un manejador de evento, en un hook), Vue lo atrapa y lo sube por los
-      padres. Cualquier componente puede pararlo con <code>onErrorCaptured</code>; si
-      nadie lo hace, llega a <code>app.config.errorHandler</code>; y si tampoco hay, a la
-      consola.
+      Cuando algo falla en un render, un watcher, un evento o un hook, Vue pasa el error por
+      los componentes padre. Un padre puede detenerlo con <code>onErrorCaptured</code>. Si
+      sigue subiendo, llega a <code>app.config.errorHandler</code> o a la consola si no hay
+      manejador global.
     </p>
     <CodeBlock :code="s.errorHandling" />
     <DemoBox label="onErrorCaptured">
@@ -83,9 +82,9 @@ import ErrorsDemo from '../demos/ErrorsDemo.vue'
 
   <DocTopic id="rendimiento" title="Rendimiento">
     <p>
-      Vue ya es rápido sin que hagas nada: el compilador marca qué partes de la plantilla son
-      estáticas y el sistema reactivo solo repinta lo que depende de lo que cambió. Aun así,
-      hay palancas para cuando las cosas crecen.
+      El compilador de Vue identifica las partes estáticas de la plantilla y la reactividad
+      permite actualizar lo que depende de los datos que han cambiado. Si una vista se vuelve
+      lenta, puedes reducir cuántas filas se montan o aplazar la carga de un componente pesado.
     </p>
     <CodeBlock :code="s.performance" />
     <ul>

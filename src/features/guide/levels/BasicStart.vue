@@ -22,10 +22,9 @@ import * as s from '../content/snippets'
     <template #note>
       <CallOut>
         <p>
-          Piensa en una hoja de cálculo. Escribes en una celda <code>=A1*2</code> y te olvidas:
-          cada vez que cambias A1, la fórmula se recalcula sola. Vue hace eso mismo, pero con
-          tu HTML. Esa idea se llama <strong>reactividad</strong> y es el corazón de todo lo
-          que viene después.
+          Si escribes <code>=A1*2</code> en una hoja de cálculo, basta con cambiar A1 para que
+          salga el nuevo resultado. Vue actualiza tu HTML de la misma forma. A eso se le llama
+          <strong>reactividad</strong>.
         </p>
       </CallOut>
     </template>
@@ -62,7 +61,7 @@ import * as s from '../content/snippets'
         Esta guía usa <code>&lt;script setup&gt;</code>, la <strong>Composition API</strong>,
         que es lo recomendado para proyectos nuevos. En código más antiguo verás la
         <strong>Options API</strong>, con <code>data()</code> y <code>methods</code>. Las dos
-        son Vue 3 y las dos funcionan, así que no te asustes si te la encuentras.
+        funcionan en Vue 3.
       </p>
     </CallOut>
     <CodeBlock :code="s.optionsApi" lang="js" />
@@ -70,9 +69,8 @@ import * as s from '../content/snippets'
 
   <DocTopic id="plantillas" title="Plantillas">
     <p>
-      La plantilla es HTML con sintaxis extra para enlazarlo a tus datos. Todo lo que declares
-      en <code>&lt;script setup&gt;</code> está disponible aquí directamente. Hay tres cosas
-      que vas a escribir constantemente: mostrar datos, enlazar atributos y escuchar eventos.
+      En la plantilla puedes usar lo que declaras en <code>&lt;script setup&gt;</code> para
+      mostrar datos, enlazar atributos y escuchar eventos.
     </p>
     <CodeBlock :code="s.templateSyntax" />
     <p>

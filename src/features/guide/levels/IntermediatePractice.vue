@@ -11,10 +11,9 @@ import SignupDemo from '../demos/SignupDemo.vue'
 <template>
   <DocTopic id="validacion" title="Formularios con validación">
     <p>
-      Con <code>v-model</code> ya tienes los datos del formulario. Lo que falta es avisar de lo
-      que está mal sin agobiar a quien está escribiendo. Te basta con dos cosas que ya
-      conoces: un <code>computed</code> que calcula los errores a partir de los datos y un poco
-      de estado para saber qué campos se han tocado ya.
+      Con los datos que recoge <code>v-model</code>, calcula los errores del formulario en un
+      <code>computed</code>. Guarda qué campos se han tocado para decidir cuándo mostrar
+      cada aviso.
     </p>
     <CodeBlock :code="s.validation" />
     <ul>
@@ -47,10 +46,9 @@ import SignupDemo from '../demos/SignupDemo.vue'
     <template #note>
       <CallOut>
         <p>
-          El funcionario de ventanilla majo. No se queda vigilándote mientras rellenas el
-          impreso; cuando se lo entregas, te señala la primera casilla que falta y te dice qué
-          tienes que poner. Y no se niega a recogerlo porque falte la firma: te lo coge y te
-          avisa.
+          En ventanilla puedes rellenar el impreso a tu ritmo. Cuando lo entregas, te señalan
+          la primera casilla que falta y te dicen qué tienes que poner. Si te has dejado la
+          firma, te avisan en ese momento.
         </p>
       </CallOut>
     </template>
@@ -77,8 +75,8 @@ import SignupDemo from '../demos/SignupDemo.vue'
     <p>
       En <a href="#watchers">watch y watchEffect</a> viste cómo cancelar una búsqueda. Si metes
       esa lógica en un composable, tienes un <code>useFetch</code> casero para cualquier
-      componente. La llamada a <code>fetch</code> ocupa una línea; lo que da trabajo es todo
-      lo demás:
+      componente. El ejemplo cancela las peticiones pendientes y lleva la cuenta de si hay
+      datos, un error o una petición en curso.
     </p>
     <CodeBlock :code="s.useFetchSnippet" lang="js" />
     <p>

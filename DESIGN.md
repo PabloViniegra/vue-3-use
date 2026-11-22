@@ -263,19 +263,13 @@ components:
 
 ## Overview
 
-Una guía técnica pero ligera de Vue 3. El tono es informal y algo desenfadado; la interfaz,
-en cambio, es sobria. Toma de vuejs.org lo que hace sentir "territorio Vue" (el verde, la
-estructura de documentación) y pone el resto con voz propia para no ser un clon de VitePress.
+La guía usa el verde de `@vue/theme` y una estructura de documentación similar a vuejs.org.
+Los títulos van en Bricolage Grotesque. JetBrains Mono se usa en el código, las etiquetas
+de nivel con `// …`, sus números y el panel del hero. La decoración se limita al verde de
+marca, al halo del hero y a sus cables.
 
-- **Paleta de Vue, voz propia.** Colores de `@vue/theme`; titulares en Bricolage Grotesque y
-  el código (JetBrains Mono) como lenguaje de la interfaz: eyebrows `// …`, números de nivel y
-  el panel del hero hablan como un editor.
-- **El contenido manda.** Texto, código y demos son la interfaz. La decoración se limita al
-  verde de marca, al halo del hero y a sus cables.
-- **Claro y oscuro de primera clase.** Cada token de color tiene su pareja `-dark`; ninguna
-  pieza se diseña solo para un modo.
-- **Accesible por defecto.** AA como mínimo, foco visible, teclado completo y respeto a
-  `prefers-reduced-motion`.
+Cada componente se diseña en claro y oscuro. La interfaz cumple al menos AA, tiene foco
+visible, se usa con teclado y respeta `prefers-reduced-motion`.
 
 ## Colors
 
@@ -308,8 +302,8 @@ sistema. Si un token no tiene variante `-dark`, vale para los dos modos.
   que no llegan a AA sobre `code-bg` se sustituyen en `src/lib/highlight.worker.ts` y no se tocan
   desde CSS.
 
-Todo color nuevo se mide antes de usarlo (4.5:1 para texto, 3:1 para bordes de controles y
-texto grande). No se aprueba a ojo.
+Mide el contraste de cada color nuevo. El mínimo es 4.5:1 para texto y 3:1 para bordes de
+controles y texto grande.
 
 ## Typography
 
@@ -591,8 +585,7 @@ const titles = { real: 'En la vida real', warning: 'Ojo', info: 'Para que lo sep
 
 ## Frontend Architecture
 
-Arquitectura por capas con dependencias en un solo sentido. Pensada para que cualquiera
-encuentre dónde va cada cosa sin preguntar.
+Las capas tienen dependencias en un solo sentido.
 
 ```text
 src/

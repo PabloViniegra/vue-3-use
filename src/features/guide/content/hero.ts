@@ -10,7 +10,7 @@ export const heroCopy = {
     phrase: 'de cero',
     target: firstTopic('basico'),
     tagline:
-      'Todo Vue 3 en una sola página: lo básico, lo intermedio, lo avanzado y el ecosistema. Con código que puedes tocar y ejemplos de la vida real.',
+      'Aprende Vue 3 en una sola página. Empieza por tu primer componente y practica con demos, ejemplos y retos.',
     cta: 'Empezar desde cero',
   },
   algo: {
@@ -18,7 +18,7 @@ export const heroCopy = {
     phrase: 'con base',
     target: firstTopic('intermedio'),
     tagline:
-      'Ya sabes pintar cosas y qué es un ref. Toca partir la app en componentes y compartir lógica: props, slots, atributos heredados, watchers, composables, provide / inject, formularios y datos de una API.',
+      'Si ya manejas las plantillas y los ref, aprende a comunicar componentes, reutilizar lógica y cargar datos de una API.',
     cta: 'Seguir por lo intermedio',
   },
   bastante: {
@@ -26,7 +26,7 @@ export const heroCopy = {
     phrase: 'a fondo',
     target: firstTopic('avanzado'),
     tagline:
-      'La reactividad por dentro, nextTick, defineModel, Transition y Teleport, plugins, rendimiento, TypeScript, accesibilidad y los errores típicos.',
+      'Mira cómo actualiza Vue el DOM, crea componentes con v-model propio y repasa rendimiento, TypeScript y accesibilidad.',
     cta: 'Llévame a lo avanzado',
   },
 } satisfies Record<string, { label: string; phrase: string; target: string; tagline: string; cta: string }>

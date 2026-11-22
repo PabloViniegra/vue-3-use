@@ -26,7 +26,7 @@ export const levels: Level[] = [
   {
     id: 'basico',
     title: 'Básico',
-    summary: 'Qué es Vue, cómo se pinta algo en pantalla y cómo hacer que cambie solo.',
+    summary: 'Crea un proyecto, muestra datos en una plantilla y actualízalos desde un formulario.',
     topics: [
       {
         id: 'que-es',
@@ -85,7 +85,7 @@ export const levels: Level[] = [
   {
     id: 'intermedio',
     title: 'Intermedio',
-    summary: 'Partir la app en componentes que se hablan entre sí, reutilizar lógica, validar formularios y pedir datos.',
+    summary: 'Comunica componentes, reutiliza lógica, valida formularios y pide datos a una API.',
     topics: [
       {
         id: 'componentes',
@@ -169,7 +169,7 @@ export const levels: Level[] = [
   {
     id: 'avanzado',
     title: 'Avanzado',
-    summary: 'Lo que pasa por debajo, las piezas internas de Vue y cómo exprimirlas.',
+    summary: 'Cómo funciona la reactividad y cuándo usar nextTick, defineModel o las directivas propias.',
     topics: [
       {
         id: 'reactividad-a-fondo',

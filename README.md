@@ -7,7 +7,7 @@
 
 > Guía interactiva de Vue 3, en castellano, desde los primeros pasos hasta los conceptos avanzados y su ecosistema. Es un proyecto no oficial y no sustituye la [documentación de Vue](https://vuejs.org/guide/).
 
-Los temas combinan explicación y ejemplos de código; cuando aporta, incluyen demos interactivas y una analogía de «En la vida real». Puedes recorrerlos por nivel o buscar un tema desde el índice.
+Cada tema tiene una explicación y ejemplos de código. También encontrarás demos que puedes probar y analogías en «En la vida real». Puedes seguir el orden de los niveles o buscar un tema en el índice.
 
 ## Desarrollo local
 
@@ -39,8 +39,7 @@ pull request. El workflow [Pages](./.github/workflows/pages.yml) está configura
 en GitHub Pages tras un Quality correcto de un push a `main`. También permite ejecución
 manual en `main`, repitiendo esas comprobaciones antes de publicar.
 
-Esto describe la automatización del repositorio; no confirma el dominio ni la configuración
-efectiva del hosting.
+El dominio y la configuración del alojamiento se comprueban en GitHub Pages.
 
 ## Estructura
 

@@ -12,9 +12,8 @@ import SlotsDemo from '../demos/SlotsDemo.vue'
 <template>
   <DocTopic id="componentes" title="Props y eventos">
     <p>
-      Una app de Vue es un árbol de componentes. Cada uno hace una cosa y la comunicación
-      entre padre e hijo sigue una regla muy simple: <strong>los datos bajan por props, los
-      avisos suben por eventos</strong>.
+      Una app de Vue es un árbol de componentes. El padre pasa datos a sus hijos por props y
+      los hijos le avisan de lo que ocurre mediante eventos.
     </p>
     <CodeBlock :code="s.childComponent" />
     <CodeBlock :code="s.parentComponent" />
@@ -66,9 +65,8 @@ import SlotsDemo from '../demos/SlotsDemo.vue'
       </CallOut>
     </template>
     <p>
-      Los <strong>scoped slots</strong> dan la vuelta a la idea: el hijo tiene los datos y le
-      pasa cada elemento al padre para que este decida cómo pintarlo. Es la base de cualquier
-      componente de lista o tabla reutilizable.
+      Con un <strong>scoped slot</strong>, un componente de lista o de tabla le puede pasar
+      cada elemento al padre para que decida cómo pintarlo.
     </p>
     <CodeBlock :code="s.scopedSlots" />
     <p>
@@ -79,7 +77,7 @@ import SlotsDemo from '../demos/SlotsDemo.vue'
     </p>
     <CodeBlock :code="s.slotsAdvanced" />
     <p>
-      Con TypeScript, <code>defineSlots</code> da contrato a los slots. Lo verás en su tema.
+      Con TypeScript, <code>defineSlots</code> permite tipar los datos que recibe cada slot.
     </p>
   </DocTopic>
 

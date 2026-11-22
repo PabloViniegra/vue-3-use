@@ -32,8 +32,7 @@ const levelComponents = {
 
   <DocLevel :id="closing.id" :title="closing.title">
     <p>
-      Leer sobre Vue te da el mapa. Lo que de verdad te hace dominarlo es construir cosas y
-      romperlas. Tres proyectos que tocan casi todo lo de esta página:
+      Si quieres seguir practicando, elige un proyecto según lo que te apetezca repasar.
     </p>
     <ol>
       <li>
@@ -57,7 +56,7 @@ const levelComponents = {
       el <a href="https://play.vuejs.org" target="_blank" rel="noopener">Playground</a> para
       probar cosas sin instalar nada y la
       <a href="https://vuejs.org/guide/introduction.html" target="_blank" rel="noopener">guía oficial</a>,
-      que cuando ya te sepas lo de aquí se lee como una novela.
+      para consultar una API o un concepto con más detalle.
     </p>
   </DocLevel>
 </template>
