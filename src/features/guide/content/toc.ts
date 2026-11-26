@@ -324,6 +324,22 @@ export const levels: Level[] = [
         ],
       },
       {
+        id: 'tanstack-query-cache',
+        title: 'La caché de TanStack Query',
+        keywords: [
+          'staleTime',
+          'gcTime',
+          'cacheTime',
+          'TTL',
+          'dato caducado',
+          'stale',
+          'invalidateQueries',
+          'setQueryData',
+          'refetchOnWindowFocus',
+          'cuánto dura la caché',
+        ],
+      },
+      {
         id: 'testing',
         title: 'Testing',
         keywords: ['Vitest', 'Vue Test Utils', 'mount', 'wrapper', 'emitted', 'flushPromises', 'tests de componentes', 'probar un componente'],

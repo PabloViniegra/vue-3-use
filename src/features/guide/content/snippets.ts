@@ -1224,6 +1224,40 @@ const { data, error, isLoading, isError, isFetching } = useQuery({
 </template>
 `
 
+export const queryCacheConfig = code`
+// main.js: valores por defecto para todas las consultas
+app.use(VueQueryPlugin, {
+  queryClientConfig: {
+    defaultOptions: {
+      queries: {
+        staleTime: 60_000, // un minuto fresco
+        gcTime: 10 * 60_000, // 10 minutos en caché sin usarse
+      },
+    },
+  },
+})
+
+// En un componente: esta consulta sobrescribe los valores por defecto
+const { data } = useQuery({
+  queryKey: ['paises'],
+  queryFn: pedirPaises,
+  // La lista de países casi nunca cambia; si cambia, la invalidas a mano
+  staleTime: Infinity,
+})
+`
+
+export const querySetData = code`
+const queryClient = useQueryClient()
+
+const { mutate } = useMutation({
+  mutationFn: guardarUsuario,
+  // El servidor ya devuelve el usuario actualizado: se escribe en
+  // la caché y nadie tiene que volver a pedirlo
+  onSuccess: (usuario) =>
+    queryClient.setQueryData(['usuario', usuario.id], usuario),
+})
+`
+
 export const queryMutation = code`
 <script setup>
 import { useMutation, useQueryClient } from '@tanstack/vue-query'
