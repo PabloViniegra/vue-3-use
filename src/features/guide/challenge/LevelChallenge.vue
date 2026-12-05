@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { nextTick, ref, shallowRef, useTemplateRef, type Component } from 'vue'
+import { nextTick, shallowRef, useTemplateRef, type Component } from 'vue'
 import BaseButton from '../../../components/ui/BaseButton.vue'
 import DocTopic from '../../../components/ui/DocTopic.vue'
 import type { Challenge } from '../content/challenges'
@@ -8,7 +8,7 @@ const { challenge } = defineProps<{ challenge: Challenge }>()
 
 // El compilador de Vue pesa demasiado para quien solo viene a leer: se descarga al abrir el reto
 const playground = shallowRef<Component>()
-const status = ref<'idle' | 'loading' | 'error'>('idle')
+const status = shallowRef<'idle' | 'loading' | 'error'>('idle')
 const slot = useTemplateRef('slot')
 
 async function open() {

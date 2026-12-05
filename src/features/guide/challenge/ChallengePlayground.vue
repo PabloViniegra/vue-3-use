@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, useTemplateRef } from 'vue'
+import { computed, nextTick, shallowRef, useTemplateRef } from 'vue'
 import BaseButton from '../../../components/ui/BaseButton.vue'
 import CodeBlock from '../../../components/ui/CodeBlock.vue'
 import CodeEditor from '../../../components/ui/CodeEditor.vue'
@@ -9,17 +9,27 @@ import { useChallengeFiles } from './useChallengeFiles'
 
 const { challenge } = defineProps<{ challenge: Challenge }>()
 
-const { files, settled, isPristine, reset } = useChallengeFiles(challenge.id, challenge.starter)
+const { files, settled, isPristine, storageBlocked, updateFile, reset } = useChallengeFiles(
+  challenge.id,
+  challenge.starter,
+)
+
 const names = Object.keys(challenge.starter)
-const active = ref(names[0] ?? '')
+const active = shallowRef(challenge.initialFile ?? names[0] ?? '')
 
 const activeCode = computed({
   get: () => files.value[active.value] ?? '',
-  set: (code) => (files.value[active.value] = code),
+  set: (code) => updateFile(active.value, code),
 })
 
-const showSolution = ref(false)
+const showSolution = shallowRef(false)
 const langOf = (name: string) => name.slice(name.lastIndexOf('.') + 1)
+
+const solutionEntries = computed(() => {
+  const changed = Object.entries(challenge.solution).filter(([name, code]) => code !== challenge.starter[name])
+
+  return changed.length ? changed : Object.entries(challenge.solution)
+})
 
 const editor = useTemplateRef('editor')
 
@@ -50,6 +60,9 @@ async function confirmReset() {
       </div>
       <BaseButton variant="alt" size="sm" :disabled="isPristine" @click="confirmReset">Reiniciar</BaseButton>
     </div>
+    <p :class="storageBlocked ? $style.storageWarning : 'visually-hidden'" role="status">
+      {{ storageBlocked ? 'No se puede guardar el borrador en este navegador. Copia tu código antes de salir.' : '' }}
+    </p>
     <!-- La key evita pintar un archivo con el resaltado del anterior -->
     <CodeEditor :key="active" ref="editor" v-model="activeCode" :lang="langOf(active)" :label="`Código de ${active}`" />
     <div :class="$style.previews">
@@ -67,9 +80,9 @@ async function confirmReset() {
         :leave-active-class="$style.solutionActive"
       >
         <div v-if="showSolution">
-          <template v-for="(code, name) in challenge.solution" :key="name">
+          <template v-for="[name, code] in solutionEntries" :key="name">
             <p :class="$style.filename">{{ name }}</p>
-            <CodeBlock :code="code" :lang="langOf(name)" />
+            <CodeBlock :code="code" :lang="langOf(name)" embedded />
           </template>
         </div>
       </Transition>
@@ -134,7 +147,16 @@ async function confirmReset() {
 .file[aria-pressed='true'] {
   color: var(--c-brand-text);
   background: var(--c-brand-soft);
-  border-color: var(--c-brand-control-border);
+  border-color: var(--c-brand-text);
+}
+
+.storageWarning {
+  margin: 0;
+  padding: var(--space-xs) var(--bleed);
+  border-bottom: 1px solid var(--c-divider);
+  font-size: var(--font-size-caption);
+  color: var(--c-warning-text);
+  background: var(--c-warning-soft);
 }
 
 .previews {

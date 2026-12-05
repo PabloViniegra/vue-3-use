@@ -2,7 +2,7 @@
 import { computed, onWatcherCleanup, ref, useTemplateRef, watch } from 'vue'
 import { useNearViewport } from '../../composables/useNearViewport'
 
-const { code, lang = 'vue' } = defineProps<{ code: string; lang?: string }>()
+const { code, lang = 'vue', embedded = false } = defineProps<{ code: string; lang?: string; embedded?: boolean }>()
 
 // Mientras carga Shiki (o si falla) se ve el código sin colores
 const html = ref('')
@@ -54,7 +54,7 @@ const languageLabel = computed(() => ({ vue: 'Vue', js: 'JavaScript', javascript
 </script>
 
 <template>
-  <div ref="root" :class="$style.root">
+  <div ref="root" :class="[$style.root, embedded && $style.embedded]">
     <div :class="$style.header">
       <span :class="$style.lang">
         <svg :class="$style.icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16" /></svg>
@@ -87,6 +87,11 @@ const languageLabel = computed(() => ({ vue: 'Vue', js: 'JavaScript', javascript
   border-radius: var(--radius-lg);
   border: 1px solid var(--c-divider);
   overflow: hidden;
+}
+
+.embedded {
+  max-width: none;
+  margin-inline: 0;
 }
 
 .header {
@@ -217,7 +222,7 @@ const languageLabel = computed(() => ({ vue: 'Vue', js: 'JavaScript', javascript
 }
 
 @media (max-width: 640px) {
-  .root {
+  .root:not(.embedded) {
     border-inline: 0;
     border-radius: 0;
   }

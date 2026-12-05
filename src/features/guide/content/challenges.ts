@@ -7,9 +7,10 @@ export interface Challenge {
   intro: string
   // Los fragmentos entre acentos graves se pintan como código
   requirements: string[]
-  // El primer archivo es el que se monta
+  // El primer archivo es el que se monta; initialFile elige qué pestaña se abre primero
   starter: Record<string, string>
   solution: Record<string, string>
+  initialFile?: string
 }
 
 const tareasStarter = code`
@@ -114,9 +115,10 @@ import Estrellas from './Estrellas.vue'
 
 const nota = ref(3)
 const cambios = ref([])
+let siguienteId = 1
 
 // 5. Con un watcher sobre nota, añade a cambios un objeto
-//    { id, texto } con el texto "De 3 a 5" (anterior y nueva).
+//    { id: siguienteId++, texto } con el texto "De 3 a 5" (anterior y nueva).
 </script>
 
 <template>
@@ -144,8 +146,9 @@ const notaStarsStarter = code`
     <!-- 2. Deja aquí un slot para que el padre ponga el título. -->
   </p>
 
-  <!-- 3. Pinta un botón por estrella: ★ hasta la nota y ☆ después.
-       Al pulsarlo, avisa al padre con el número de esa estrella. -->
+  <!-- 3. Pinta un botón por estrella: ★ hasta la nota y ☆ después,
+       con aria-pressed a true en la nota actual. Al pulsarlo, avisa
+       al padre con el número de esa estrella. -->
   <button type="button" class="estrella" aria-label="1 de 5">☆</button>
 </template>
 
@@ -167,11 +170,12 @@ import Estrellas from './Estrellas.vue'
 
 const nota = ref(3)
 const cambios = ref([])
+let siguienteId = 1
 
 watch(nota, (nueva, anterior) => {
   cambios.value.push({
-    id: cambios.value.length,
-    texto: 'De ' + anterior + ' a ' + nueva,
+    id: siguienteId++,
+    texto: \`De \${anterior} a \${nueva}\`,
   })
 })
 </script>
@@ -382,7 +386,7 @@ const recetasStyles = `
 </style>`
 
 const favoritosAppStarter = code`
-<script setup>
+<script setup lang="ts">
 import Resumen from './Resumen.vue'
 
 ${recetas}
@@ -411,11 +415,11 @@ import { computed, ref } from 'vue'
 
 // 1. Completa el store: el estado es la lista de ids favoritos.
 export const useFavoritos = defineStore('favoritos', () => {
-  const ids = ref([])
+  const ids = ref<string[]>([])
 
   // total: un computed con cuántos hay
-  // esFavorito(id): devuelve true o false
-  // alternar(id): lo añade si no está y lo quita si está
+  // esFavorito(id: string): devuelve true o false
+  // alternar(id: string): lo añade si no está y lo quita si está
   // vaciar(): los quita todos
 
   return { ids }
@@ -423,8 +427,8 @@ export const useFavoritos = defineStore('favoritos', () => {
 `
 
 const favoritosSummaryStarter = code`
-<script setup>
-// 4. Lee el total del mismo store, sin props ni eventos.
+<script setup lang="ts">
+// 4. Lee el total del mismo store (con storeToRefs), sin props ni eventos.
 </script>
 
 <template>
@@ -437,8 +441,8 @@ const favoritosSummaryStarter = code`
 `
 
 const favoritosAppSolution = code`
-<script setup>
-import { useFavoritos } from './favoritos.js'
+<script setup lang="ts">
+import { useFavoritos } from './favoritos.ts'
 import Resumen from './Resumen.vue'
 
 ${recetas}
@@ -470,15 +474,15 @@ import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 
 export const useFavoritos = defineStore('favoritos', () => {
-  const ids = ref([])
+  const ids = ref<string[]>([])
 
   const total = computed(() => ids.value.length)
 
-  function esFavorito(id) {
+  function esFavorito(id: string) {
     return ids.value.includes(id)
   }
 
-  function alternar(id) {
+  function alternar(id: string) {
     if (esFavorito(id)) ids.value = ids.value.filter((actual) => actual !== id)
     else ids.value.push(id)
   }
@@ -492,16 +496,18 @@ export const useFavoritos = defineStore('favoritos', () => {
 `
 
 const favoritosSummarySolution = code`
-<script setup>
-import { useFavoritos } from './favoritos.js'
+<script setup lang="ts">
+import { storeToRefs } from 'pinia'
+import { useFavoritos } from './favoritos.ts'
 
 const favoritos = useFavoritos()
+const { total } = storeToRefs(favoritos)
 </script>
 
 <template>
   <p>
-    <strong>Favoritas: {{ favoritos.total }}</strong>
-    <button type="button" :disabled="!favoritos.total" @click="favoritos.vaciar()">
+    <strong>Favoritas: {{ total }}</strong>
+    <button type="button" :disabled="!total" @click="favoritos.vaciar()">
       Quitar todas
     </button>
   </p>
@@ -531,13 +537,14 @@ export const challenges: Record<LevelId, Challenge> = {
       'Crea un componente que dibuje las estrellas y avise al padre cuando alguien cambie la nota. El padre guarda la valoración.',
     requirements: [
       '`Estrellas.vue` recibe `nota` y `maximo` por props y no cambia la nota por su cuenta: avisa al padre con el evento `valorar`.',
-      'Se ven 5 estrellas: rellenas (★) hasta la nota y vacías (☆) después.',
+      'Se ven 5 estrellas: rellenas (★) hasta la nota y vacías (☆) después, con `aria-pressed` en la nota actual.',
       'Pulsar una estrella actualiza «Tu nota: N de 5».',
       'El título de encima de las estrellas lo pone `App.vue` a través de un slot.',
       'Cada cambio de nota añade una línea al historial («De 3 a 5») desde un watcher. Pulsar la nota que ya tienes no añade nada.',
     ],
     starter: { 'App.vue': notaAppStarter, 'Estrellas.vue': notaStarsStarter },
     solution: { 'App.vue': notaAppSolution, 'Estrellas.vue': notaStarsSolution },
+    initialFile: 'Estrellas.vue',
   },
   avanzado: {
     id: 'reto-avanzado',
@@ -554,6 +561,7 @@ export const challenges: Record<LevelId, Challenge> = {
     ],
     starter: { 'App.vue': etiquetasApp, 'CampoEtiquetas.vue': etiquetasFieldStarter },
     solution: { 'App.vue': etiquetasApp, 'CampoEtiquetas.vue': etiquetasFieldSolution },
+    initialFile: 'CampoEtiquetas.vue',
   },
   ecosistema: {
     id: 'reto-ecosistema',
@@ -561,7 +569,7 @@ export const challenges: Record<LevelId, Challenge> = {
     intro:
       'Haz que la lista de recetas y el resumen de favoritas lean el mismo store. El playground ya registra Pinia con `app.use(createPinia())`.',
     requirements: [
-      'El estado vive en el store de `favoritos.js`, no en `App.vue`.',
+      'El estado vive en el store de `favoritos.ts`, no en `App.vue`.',
       'El botón de cada receta alterna entre «♡ Guardar» y «♥ Guardada».',
       '`Resumen.vue` muestra «Favoritas: N» leyendo el mismo store, sin props ni eventos.',
       '«Quitar todas» vacía el store y todos los botones vuelven a «♡ Guardar». Sin favoritas, está deshabilitado.',
@@ -569,13 +577,14 @@ export const challenges: Record<LevelId, Challenge> = {
     ],
     starter: {
       'App.vue': favoritosAppStarter,
-      'favoritos.js': favoritosStoreStarter,
+      'favoritos.ts': favoritosStoreStarter,
       'Resumen.vue': favoritosSummaryStarter,
     },
     solution: {
       'App.vue': favoritosAppSolution,
-      'favoritos.js': favoritosStoreSolution,
+      'favoritos.ts': favoritosStoreSolution,
       'Resumen.vue': favoritosSummarySolution,
     },
+    initialFile: 'favoritos.ts',
   },
 }

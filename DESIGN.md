@@ -403,6 +403,8 @@ no con clases que pasa el padre.
   no seleccionable y oculta a lectores de pantalla; el scroll horizontal queda dentro del código.
   Muestra el texto plano con la misma estructura mientras Shiki carga o si falla. El código
   lleva `translate="no"`. Si falla la copia, se mantiene una indicación para copiar manualmente.
+  Con `embedded` omite el sangrado negativo y el límite `box-max` para integrarse dentro de otro
+  contenedor (como la solución del playground).
 - **CodeEditor**: el mismo cuerpo que `CodeBlock`, pero editable. Un `<textarea>` transparente
   sobre el código pintado por Shiki, con numeración de líneas y altura máxima
   `editor-max-height`. `Tab` sangra y `Esc` seguido de `Tab` saca el foco; la pista va escrita
@@ -410,10 +412,12 @@ no con clases que pasa el padre.
 - **Reto de nivel** (`features/guide/challenge/`): último tema de cada nivel. Enunciado con
   requisitos y botón «Abrir el playground», que carga en diferido el editor y el compilador
   de Vue. El playground mide `box-max` (`box-max-wide` desde 1280px): pestañas de archivo con
-  `aria-pressed`, `CodeEditor`, y dos vistas de `preview-height` en `<iframe>` con título,
+  `aria-pressed` (borde `brand-text` en la activa y apertura inicial en `initialFile` cuando el
+  paso 1 no está en `App.vue`), `CodeEditor`, y dos vistas de `preview-height` en `<iframe>` con título,
   «Tu resultado» y «Resultado esperado», en dos columnas (una por debajo de 640px). Los
   errores de compilación y de ejecución salen bajo la vista en `warning-text` sobre
-  `warning-soft`. La solución solo se muestra al pedirla y entra con un fundido de 250 ms que
+  `warning-soft`. La solución solo muestra los archivos que cambian respecto al código inicial
+  con `CodeBlock` `embedded`, al pedirla, y entra con un fundido de 250 ms que
   baja `xs` (solo opacidad con movimiento reducido). No hay corrector: se compara a ojo.
 - **CallOut** (`real` | `warning` | `info`): "En la vida real" es la variante por defecto y la
   firma de la guía: nota al margen con título mono «En la vida real» e icono de libro decorativo
@@ -608,7 +612,8 @@ src/
 │       ├── demos/       # una demo por archivo, autocontenida
 │       ├── challenge/   # reto de cada nivel: LevelChallenge (enunciado), ChallengePlayground
 │       │                # (editor + vistas, chunk diferido), ChallengePreview (sandbox de
-│       │                # @vue/repl) y useChallengeFiles (borrador en localStorage)
+│       │                # @vue/repl), usePreviewStore (compilación atómica y validación)
+│       │                # y useChallengeFiles (borrador en localStorage)
 │       └── content/     # toc.ts, snippets.ts, challenges.ts, ecosystem.ts y hero.ts: datos puros, sin Vue
 ├── composables/         # useTheme, useActiveSection, useDisclosure, useKeyShortcut, useMediaQuery, useNearViewport, useKeepActiveInView: estado y efectos
 └── lib/                 # highlight.ts, highlight.worker.ts y createRetryablePromise.ts
